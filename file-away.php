@@ -5,7 +5,7 @@
 ** Text Domain: file-away
 ** Domain Path: /lib/lng
 ** Description: Upload, manage, and display files from your server directories or page attachments in stylized lists or sortable data tables. (fork maintained by Sonic Pixel)
-** Version: 3.9.10
+** Version: 3.9.11
 ** Author: Thom Stark
 ** Author URI: http://imdb.me/thomstark
 ** Update URI: https://github.com/maikunari/file-away
@@ -14,7 +14,7 @@
 define('fileaway', __FILE__);
 define('fileaway_dir', str_replace('\\','/',dirname(fileaway)));
 define('fileaway_url', str_replace('\\','/',plugins_url('', fileaway)));
-define('fileaway_version', '3.9.10');
+define('fileaway_version', '3.9.11');
 if(!class_exists('fileaway_autofiler'))
 {
 	class fileaway_autofiler

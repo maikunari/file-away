@@ -135,7 +135,7 @@ defined('fileaway') or die('Water, water everywhere, but not a drop to drink.');
 	function __construct ($input = null, $offset = null, $limit = null, $conditions = null) {
 		if ( $offset !== null ) $this->offset = $offset;
 		if ( $limit !== null ) $this->limit = $limit;
-		if ( count($conditions) > 0 ) $this->conditions = $conditions;
+		if ( $conditions !== null && (!is_array($conditions) || count($conditions) > 0) ) $this->conditions = $conditions;
 		if ( !empty($input) ) $this->parse($input);
 	}
 	// ==============================================
@@ -151,7 +151,7 @@ defined('fileaway') or die('Water, water everywhere, but not a drop to drink.');
 		if ( !empty($input) ) {
 			if ( $offset !== null ) $this->offset = $offset;
 			if ( $limit !== null ) $this->limit = $limit;
-			if ( count($conditions) > 0 ) $this->conditions = $conditions;
+			if ( $conditions !== null && (!is_array($conditions) || count($conditions) > 0) ) $this->conditions = $conditions;
 			if ( is_readable($input) ) {
 				$this->data = $this->parse_file($input);
 			} else {
@@ -235,9 +235,9 @@ defined('fileaway') or die('Water, water everywhere, but not a drop to drink.');
 		$to_end = true;
 		// walk specific depth finding posssible delimiter characters
 		for ( $i=0; $i < $strlen; $i++ ) {
-			$ch = $data{$i};
-			$nch = ( isset($data{$i+1}) ) ? $data{$i+1} : false ;
-			$pch = ( isset($data{$i-1}) ) ? $data{$i-1} : false ;
+			$ch = $data[$i];
+			$nch = ( isset($data[$i+1]) ) ? $data[$i+1] : false ;
+			$pch = ( isset($data[$i-1]) ) ? $data[$i-1] : false ;
 			// open and closing quotes
 			if ( $ch == $enclosure ) {
 				if ( !$enclosed || $nch != $enclosure ) {
@@ -315,9 +315,9 @@ defined('fileaway') or die('Water, water everywhere, but not a drop to drink.');
 		$strlen = strlen($data);
 		// walk through each character
 		for ( $i=0; $i < $strlen; $i++ ) {
-			$ch = $data{$i};
-			$nch = ( isset($data{$i+1}) ) ? $data{$i+1} : false ;
-			$pch = ( isset($data{$i-1}) ) ? $data{$i-1} : false ;
+			$ch = $data[$i];
+			$nch = ( isset($data[$i+1]) ) ? $data[$i+1] : false ;
+			$pch = ( isset($data[$i-1]) ) ? $data[$i-1] : false ;
 			// open/close quotes, and inline quotes
 			if ( $ch == $this->enclosure ) {
 				if ( !$enclosed ) {
@@ -343,8 +343,8 @@ defined('fileaway') or die('Water, water everywhere, but not a drop to drink.');
 					$current .= $ch;
 					$i++;
 				} elseif ( $nch != $this->delimiter && $nch != "\r" && $nch != "\n" ) {
-					for ( $x=($i+1); isset($data{$x}) && ltrim($data{$x}, $white_spaces) == ''; $x++ ) {}
-					if ( $data{$x} == $this->delimiter ) {
+					for ( $x=($i+1); isset($data[$x]) && ltrim($data[$x], $white_spaces) == ''; $x++ ) {}
+					if ( $data[$x] == $this->delimiter ) {
 						$enclosed = false;
 						$i = $x;
 					} else {
@@ -596,7 +596,7 @@ defined('fileaway') or die('Water, water everywhere, but not a drop to drink.');
 		if ( $value !== null && $value != '' ) {
 			$delimiter = preg_quote($this->delimiter, '/');
 			$enclosure = preg_quote($this->enclosure, '/');
-			if ( preg_match("/".$delimiter."|".$enclosure."|\n|\r/i", $value) || ($value{0} == ' ' || substr($value, -1) == ' ') ) {
+			if ( preg_match("/".$delimiter."|".$enclosure."|\n|\r/i", $value) || ($value[0] == ' ' || substr($value, -1) == ' ') ) {
 				$value = str_replace($this->enclosure, $this->enclosure.$this->enclosure, $value);
 				$value = $this->enclosure.$value.$this->enclosure;
 			}
