@@ -135,7 +135,7 @@ defined('fileaway') or die('Water, water everywhere, but not a drop to drink.');
 	function __construct ($input = null, $offset = null, $limit = null, $conditions = null) {
 		if ( $offset !== null ) $this->offset = $offset;
 		if ( $limit !== null ) $this->limit = $limit;
-		if ( count($conditions) > 0 ) $this->conditions = $conditions;
+		if ( $conditions !== null && (!is_array($conditions) || count($conditions) > 0) ) $this->conditions = $conditions;
 		if ( !empty($input) ) $this->parse($input);
 	}
 	// ==============================================
@@ -151,7 +151,7 @@ defined('fileaway') or die('Water, water everywhere, but not a drop to drink.');
 		if ( !empty($input) ) {
 			if ( $offset !== null ) $this->offset = $offset;
 			if ( $limit !== null ) $this->limit = $limit;
-			if ( count($conditions) > 0 ) $this->conditions = $conditions;
+			if ( $conditions !== null && (!is_array($conditions) || count($conditions) > 0) ) $this->conditions = $conditions;
 			if ( is_readable($input) ) {
 				$this->data = $this->parse_file($input);
 			} else {

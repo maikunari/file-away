@@ -18,7 +18,7 @@ Upload, manage, and display files from your server directories or page attachmen
 
 == Changelog ==
 = 3.9.11 =
-* PHP 8 compatibility: replaced curly-brace string offsets ($data{$i}) in the CSV parser (lib/cls/class.fileaway_csv.php) with square brackets; PHP 8.0+ refused to load the file. No behaviour change.
+* PHP 8 compatibility: replaced curly-brace string offsets ($data{$i}) in the CSV parser (lib/cls/class.fileaway_csv.php) with square brackets; PHP 8.0+ refused to load the file. Also stopped the CSV parser's constructor and parse() from calling count() on null conditions, which threw a TypeError on PHP 8 whenever a CSV feature was used. No other behaviour change.
 = 3.9.10 =
 * Fork release: security fixes for CVE-2025-2512 and CVE-2023-0431 (see the initial fork commit); own version and Update URI so wordpress.org updates and vulnerability scanners no longer treat it as the abandoned 3.9.9.0.2.
 = 3.9.9.0.2 =
